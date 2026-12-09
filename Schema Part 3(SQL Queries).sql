@@ -152,14 +152,14 @@ DELETE FROM student
 WHERE email = 'test.student@student.uni.edu';
 SELECT COUNT(*) AS students_after_delete FROM student;
 
--- Q21 (NEW) GROUP BY on the enrollment table : students per semester and status
+-- Q21  GROUP BY on the enrollment table : students per semester and status
 SELECT sem.semester_name, e.status, COUNT(*) AS students
 FROM enrollment e
 JOIN semester sem ON e.semester_id = sem.semester_id
 GROUP BY sem.semester_id, sem.semester_name, e.status
 ORDER BY sem.start_date, e.status;
 
--- Q22 (NEW) Correlated subquery with NOT EXISTS :
+-- Q22  Correlated subquery with NOT EXISTS :
 --     students enrolled in a semester who registered for no course in it
 SELECT st.full_name, sem.semester_name, e.status
 FROM enrollment e
